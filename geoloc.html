@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Géolocalisation</title>
+    <style type="text/css">
+        button {
+            background-color: #04AA6D; /* Green */
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .status-success {
+            color: #04AA6D;
+        }
+
+        .status-error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>📍 Géolocalisation</h1>
+    <p>Cliquez sur le bouton pour obtenir votre position actuelle.</p>
+    <button id="btn-geolocalisation">Obtenir ma position</button>
+
+    <p id="position"></p>
+
+    <script>
+        const elementPosition = document.getElementById("position");
+        function obtenirPosition(position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            elementPosition.innerHTML = `Votre position : Latitude : ${latitude}, Longitude : ${longitude}`;
+            elementPosition.className = "status-success";
+        }
+        function erreurGeolocalisation(error) {
+            elementPosition.innerHTML = `Une erreur est survenue : ${error.message}`;
+            elementPosition.className = "status-error";
+        }
+        const boutonGeolocalisation = document.getElementById("btn-geolocalisation");
+        const options = { enableHighAccuracy: false, timeout: 5000 };
+        
+        boutonGeolocalisation.addEventListener("click", () => {
+            navigator.geolocation.getCurrentPosition(obtenirPosition, erreurGeolocalisation, options);
+        });
+    </script>
+</body>
+</html>

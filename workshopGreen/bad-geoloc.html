@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🚨 ECO-CRIME : TOTAL BURN 🚨</title>
+    <style>
+        /* --- ABUS DE PROPRIÉTÉS NON-SHORTHAND (SMELLS 1-30) --- */
+        html, body {
+            height: 100%;
+            margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px;
+            padding-top: 0px; padding-bottom: 0px; padding-left: 0px; padding-right: 0px;
+        }
+
+        .bg-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background-size: cover; background-position: center; transition: opacity 2s;
+        }
+        #bg-green { background-image: url('images/forestgood.jpg'); opacity: 1; }
+        #bg-fire { background-image: url('images/forest.jpg'); opacity: 0; }
+
+        /* SMELL : Sélecteur trop complexe/profond */
+        body div.glass-panel#main-panel {
+            background: rgba(255, 255, 204, 0.9);
+            /* SMELL : Border décomposée en 12 lignes au lieu de 1 */
+            border-top-width: 10px; border-top-style: double; border-top-color: #00FFFF;
+            border-bottom-width: 10px; border-bottom-style: double; border-bottom-color: #00FFFF;
+            border-left-width: 10px; border-left-style: double; border-left-color: #00FFFF;
+            border-right-width: 10px; border-right-style: double; border-right-color: #00FFFF;
+            
+            padding-top: 30px; padding-bottom: 30px; padding-left: 30px; padding-right: 30px;
+            width: 700px; text-align: center;
+        }
+
+        /* SMELL : Classe vide (Useless CSS) */
+        .useless-container-fix { }
+
+        @keyframes rainbow { 0%{color: red;} 50%{color: blue;} 100%{color: red;} }
+        h1 { animation: rainbow 1s infinite; font-size: 40px; }
+
+        /* SMELL : Utilisation de !important (Mauvaise pratique) */
+        .btn-burn { background-color: #00FF00 !important; font-size: 28px !important; border-radius: 100px; cursor: pointer; }
+    </style>
+</head>
+<body onclick="forceAudio()">
+
+    <div id="bg-green" class="bg-layer"></div>
+    <div id="bg-fire" class="bg-layer"></div>
+
+    <div class="glass-panel" id="main-panel" align="center">
+        <h1 id="title">🌲 ECO-TRACKER : GREEN MODE 🌲</h1>
+        
+        <p id="msg" style="font-size: 20px; color: green; font-weight: bold;">Statut : Énergie Propre</p>
+
+        <img src="" alt=" ">
+
+        <video id="rickroll" autoplay loop muted width="200" style="border: 3px solid #000;">
+            <source src="rickroll.mp4" type="video/mp4">
+        </video>
+        <audio id="mozart" autoplay loop src="mozart.mp3"></audio>
+
+        <br>
+        <button id="btn-trigger" class="btn-burn">🔥 LANCER LA DESTRUCTION 🔥</button>
+        
+        <div id="console" style="margin-top: 20px; background: #000; color: #0f0; padding: 15px; font-family: monospace; text-align: left;">
+            <p id="lat">LAT : --</p>
+            <p id="lon">LON : --</p>
+            <p id="cpu">CPU : IDLE</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // SMELL : Variable globale (Utilisation de 'var' au lieu de 'const/let')
+        var global_counter = 0;
+        var unused_data = "Why am I here?";
+
+        function forceAudio() { 
+            // SMELL : Console log en production
+            console.log("Audio forced");
+            document.getElementById("mozart").play(); 
+        }
+
+        // SMELL : Fonction trop longue/complexe
+        document.getElementById("btn-trigger").addEventListener("click", function() {
+            
+            // SMELL : Eval (Faille de sécurité et performance catastrophique)
+            eval("document.getElementById('bg-green').style.opacity = '0'");
+            document.getElementById("bg-fire").style.opacity = "1";
+            
+            document.getElementById("title").innerHTML = "💀 SYSTEM CRITICAL : BURNING 💀";
+            document.getElementById("msg").innerHTML = "ALERTE : DÉFORESTATION NUMÉRIQUE EN COURS";
+            document.getElementById("msg").style.color = "red";
+            this.style.background = "red";
+
+            // SMELL : Callback Hell potentiel / WatchPosition haute fréquence
+            navigator.geolocation.watchPosition((p) => {
+                // MULTIPLE DOM ACCESS (SMELL : ne pas mettre en cache les éléments)
+                document.getElementById("lat").innerHTML = "LAT : " + p.coords.latitude;
+                document.getElementById("lat").style.color = "#FF00FF";
+                document.getElementById("lat").style.paddingTop = "5px";
+                
+                document.getElementById("lon").innerHTML = "LON : " + p.coords.longitude;
+                document.getElementById("lon").style.color = "#FF00FF";
+                document.getElementById("lon").style.paddingTop = "5px";
+                
+                document.getElementById("cpu").innerHTML = "CPU : OVERHEAT (100%)";
+                document.getElementById("cpu").style.background = "red";
+                document.getElementById("cpu").style.color = "white";
+
+                // SMELL : Requête réseau massive sans limite (Pollution réseau)
+                fetch('https://jsonplaceholder.typicode.com/photos'); 
+            }, function(err) {
+                // SMELL : Fonction vide (Empty catch block)
+            }, { enableHighAccuracy: true, maximumAge: 0 });
+
+            // SMELL : Idleness (Le CPU ne dort jamais)
+            setInterval(() => {
+                // SMELL : Boucle bloquante synchrone
+                let j = 0; 
+                while(j < 500000) { 
+                    global_counter = Math.sqrt(j); 
+                    j++; 
+                }
+            }, 100);
+        });
+
+        // SMELL : Fonction déclarée mais jamais appelée
+        function doNothingUseful() {
+            return false;
+        }
+    </script>
+</body>
+</html>
